@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoxAI · The voice of your reputation</title>
-<meta name="description" content="More 5-star Google reviews, a reply to every one, and a motivated team — for restaurants, cafés and bars. Book a free 10-minute call.">
+<meta name="description" content="More 5-star Google reviews, a reply to every one, and a motivated team — for restaurants, cafés and bars. Book a free 15-minute call.">
 <link rel="icon" href="logo-sm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,107 +18,1411 @@
    ===================================================================== */
 const SITE = {
   calendly: "https://calendly.com/support-vox-ai/30min",        // ← your Calendly link
+  signup: "https://voxai-frontend-hbms.onrender.com/",       // ← "Get started" goes here (registration site)
   loom: "https://www.loom.com/share/c2d3e4803a8544f8beb0350fc96e5cf7",          // ← your Loom share link
   loomThumbnail: "founder.jpg",   // optional: your own image file, e.g. "founder.jpg". Empty = Loom's thumbnail is used automatically
   email: "support.vox.ai@gmail.com",
   logo: "logo.png",
   backgroundVideo: "", // optional loop video file, e.g. "hero.mp4". Empty = built-in animation
   defaultLang: "en",
+  languages: [["en","English"],["it","Italiano"],["tr","Türkçe"],["es","Español"],["fr","Français"],["de","Deutsch"]],
 
   en: {
-    nav: ["Home", "Services", "FAQ"],
-    cta: "Get started now",
-    tagline: "The voice of your reputation",
-    scroll: "Scroll",
-    h1a: "More 5-star reviews.",
-    h1b: "Zero extra work.",
-    sub: "Reviews, replies and team motivation for restaurants, cafés and bars — on autopilot.",
-    bookText: "Let's start now · free 10-minute call",
-    bookBtn: "Book a call",
-    cardsTitle: "Why venues need it",
-    cards: [
-      { src: "Atipico Duomo", sub: "VoxAI client · Milan", text: "“This completely changes the digital race among restaurants.”", name: "Errico", role: "Owner", badge: "★★★★★" },
-      { src: "BrightLocal", sub: "Consumer Review Survey 2026", text: "97% of people read reviews before choosing a local business.", name: "97%", role: "read reviews first" },
-      { src: "BrightLocal", sub: "Consumer Review Survey 2026", text: "89% of consumers expect owners to reply to reviews.", name: "89%", role: "expect a reply" },
-      { src: "GatherUp", sub: "Restaurant review data", text: "53% of diners rarely or never leave a review. Happy guests stay silent.", name: "53%", role: "stay silent" },
-      { src: "SOCi", sub: "Review response study", text: "Restaurants reply to only 13% of their reviews.", name: "13%", role: "get a reply" }
+    "nav": [
+      "Home",
+      "Services",
+      "FAQ"
     ],
-    founderKicker: "Founder",
-    founderTitle: "Listen from the founder",
-    founderSub: "A short message from Mert Atabey on why we built VoxAI and how it works for your venue.",
-    founderName: "Mert Atabey",
-    founderRole: "Founder, VoxAI",
-    founderPlay: "Watch the video",
-    servicesKicker: "Services",
-    servicesTitle: "One system that turns reviews into growth.",
-    servicesSub: "Start with one service. Add more anytime. Cancel with one click.",
-    services: [
-      { icon: "◎", name: "NFC Chips", desc: "One tap on the table opens your Google review page. No app, no QR code, no searching.", price: "€5", per: "per chip", tag: "" },
-      { icon: "◈", name: "Monthly Report", desc: "Every month our AI reads all your Google reviews and emails you what guests love and what to fix.", price: "€5", per: "/month", tag: "" },
-      { icon: "⚡", name: "Lightning Vox", desc: "A personal AI reply to every new Google review. Guests feel heard, your profile stays active.", price: "€25", per: "/month", tag: "Coming soon" },
-      { icon: "✦", name: "Staff Incentive", desc: "We count every positive mention of each staff member. On the 1st you get the ranking — you decide the bonus.", price: "€50", per: "/month", tag: "" }
+    "cta": "Get started now",
+    "bookCall": "Book a Call 📅",
+    "tagline": "The voice of your reputation",
+    "scroll": "Scroll",
+    "h1a": "More 5-star reviews.",
+    "h1b": "Zero extra work.",
+    "sub": "Reviews, replies and team motivation for restaurants, cafés and bars — on autopilot.",
+    "bookText": "Let's start now · free 15-minute call",
+    "bookBtn": "Book a call",
+    "cardsTitle": "Why venues need it",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "VoxAI client · Milan",
+        "text": "“This completely changes the digital race among restaurants.”",
+        "name": "Errico",
+        "role": "Owner",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "97% of people read reviews before choosing a local business.",
+        "name": "97%",
+        "role": "read reviews first"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "89% of consumers expect owners to reply to reviews.",
+        "name": "89%",
+        "role": "expect a reply"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Restaurant review data",
+        "text": "53% of diners rarely or never leave a review. Happy guests stay silent.",
+        "name": "53%",
+        "role": "stay silent"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Review response study",
+        "text": "Restaurants reply to only 13% of their reviews.",
+        "name": "13%",
+        "role": "get a reply"
+      }
     ],
-    faqKicker: "FAQ",
-    faqTitle: "Questions, answered.",
-    faq: [
-      { q: "How long does setup take?", a: "About 5 minutes. We register your venue, and your first report arrives at the start of next month." },
-      { q: "Do my guests need an app?", a: "No. The NFC chip opens your Google review page directly on any modern phone." },
-      { q: "Can I cancel anytime?", a: "Yes. Try it for a month and cancel with one click. No contracts." },
-      { q: "Do you write or buy reviews?", a: "Never. Every review comes from your real guests. We make it easy for them to leave one, and help you understand and answer them." },
-      { q: "Which languages do you support?", a: "Reports and emails are sent in your language: English, Italian, Turkish, Spanish, French or German." },
-      { q: "What happens on the 10-minute call?", a: "We look at your Google profile together, show you a real report and pick the services that fit your venue." }
+    "founderKicker": "Founder",
+    "founderTitle": "Listen from the founder",
+    "founderSub": "A short message from Mert Atabey on why we built VoxAI and how it works for your venue.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Founder, VoxAI",
+    "founderPlay": "Watch the video",
+    "servicesKicker": "Services",
+    "servicesTitle": "One system that turns reviews into growth.",
+    "servicesSub": "Start with one service. Add more anytime. Cancel with one click.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "NFC Chips",
+        "desc": "One tap on the table opens your Google review page. No app, no QR code, no searching.",
+        "price": "€5",
+        "per": "per chip",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Monthly Report",
+        "desc": "Every month our AI reads all your Google reviews and emails you what guests love and what to fix.",
+        "price": "€5",
+        "per": "/month",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "A personal AI reply to every new Google review. Guests feel heard, your profile stays active.",
+        "price": "€25",
+        "per": "/month",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "We count every positive mention of each staff member. On the 1st you get the ranking — you decide the bonus.",
+        "price": "€50",
+        "per": "/month",
+        "page": "staff-incentive"
+      }
     ],
-    finalTitle: "Let's fill your venue with 5-star reviews.",
-    finalSub: "One 10-minute call. No commitment.",
-    footer: "© 2026 VoxAI · Milan"
+    "learnMore": "Learn more →",
+    "bundle": {
+      "pre": "🎁 All three services for",
+      "old": "€80",
+      "now": "€70/month"
+    },
+    "faqKicker": "FAQ",
+    "faqTitle": "Questions, answered.",
+    "faq": [
+      {
+        "q": "How long does setup take?",
+        "a": "About 5 minutes. We register your venue, and your first report arrives at the start of next month."
+      },
+      {
+        "q": "Do my guests need an app?",
+        "a": "No. The NFC chip opens your Google review page directly on any modern phone."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes. Try it for a month and cancel with one click."
+      },
+      {
+        "q": "Do you write or buy reviews?",
+        "a": "Never. Every review comes from your real guests. We make it easy for them to leave one, and help you understand and answer them."
+      },
+      {
+        "q": "Which languages do you support?",
+        "a": "Reports and emails are sent in your language: English, Italian, Turkish, Spanish, French or German."
+      },
+      {
+        "q": "What happens on the 15-minute call?",
+        "a": "We look at your Google profile together, show you a real report and pick the services that fit your venue."
+      }
+    ],
+    "finalTitle": "Let's fill your venue with 5-star reviews.",
+    "finalSub": "One 15-minute call. No commitment.",
+    "footer": "© 2026 VoxAI · Milan",
+    "whyTitle": "Why you need it",
+    "howTitle": "How it works",
+    "gainTitle": "What you gain",
+    "getStarted": "Get started",
+    "cancelNote": "Cancel anytime",
+    "backAll": "← All services",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Monthly Report",
+        "title": "Know exactly what your guests think. Every month.",
+        "sub": "Our AI reads every Google review and turns it into a clear report in your inbox.",
+        "why": "Your reviews are full of free advice, but nobody has time to read hundreds of them. The same complaint can quietly cost you customers for months before you notice it.",
+        "steps": [
+          {
+            "t": "Vox reads every review",
+            "d": "Our highly trained AI, Vox, analyses every single review you get on Google."
+          },
+          {
+            "t": "One clear report a month",
+            "d": "Each month, Vox turns last month's reviews into one clear report: a metrics table, what went well, what went wrong, and a detailed analysis of what your customers are really saying."
+          },
+          {
+            "t": "Advice you can act on",
+            "d": "Then it tells you what to do about it: practical, tailored advice to fix recurring issues and win more high-star reviews."
+          }
+        ],
+        "gains": [
+          "📈 Your rating and review trend, month by month",
+          "✅ The top things guests love, so you can do more of them",
+          "🛠 A quick analysis of your negative reviews",
+          "💡 Concrete suggestions to improve your service",
+          "⏱ Zero time spent reading reviews"
+        ],
+        "price": "€5",
+        "per": "/month"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Every review answered. Within the hour.",
+        "sub": "A personal reply to every new Google review, in your guest's language and in your style.",
+        "why": "Businesses that reply make their guests feel heard. Replying to Google reviews also supports your local SEO, so you become more visible online. But replying to every review takes time you don't have.",
+        "steps": [
+          {
+            "t": "Connect Google once",
+            "d": "One click on Google's own permission window. That's all the setup."
+          },
+          {
+            "t": "Pick your tone",
+            "d": "Professional, Friendly, Elegant or Young & easy. Every reply sounds like you."
+          },
+          {
+            "t": "We reply every hour",
+            "d": "Positive reviews get an answer automatically. Negative ones are written with extra care and checked before posting."
+          }
+        ],
+        "gains": [
+          "💬 Every guest gets an answer",
+          "🔎 Owners who reply rank better and are more visible on Google",
+          "🛡 Negative reviews are handled in the best way possible",
+          "🌍 Replies in your guest's own language",
+          "🎨 Your tone, never a template"
+        ],
+        "price": "€25",
+        "per": "/month"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "Turn great service into more 5-star reviews.",
+        "sub": "We count how many reviews praise each member of your team, and send you the ranking every month.",
+        "why": "Your staff are the reason guests leave 5 stars, but their effort is usually invisible. When the team knows that good service gets noticed and rewarded, they serve better and ask guests for reviews.",
+        "steps": [
+          {
+            "t": "Add your team",
+            "d": "Names and the nicknames guests use (e.g. Giuseppe, Peppe)."
+          },
+          {
+            "t": "We read every review",
+            "d": "Our AI counts only real, positive mentions of each person."
+          },
+          {
+            "t": "On the 1st you get the ranking",
+            "d": "You decide the bonus, we do the counting."
+          }
+        ],
+        "gains": [
+          "🏆 A motivated team that asks for reviews",
+          "⭐ More 5-star reviews",
+          "📊 Enhanced staff service quality",
+          "🤝 A fair, clear base for bonuses"
+        ],
+        "price": "€50",
+        "per": "/month"
+      }
+    }
   },
 
   it: {
-    nav: ["Home", "Servizi", "FAQ"],
-    cta: "Inizia ora",
-    tagline: "La voce della tua reputazione",
-    scroll: "Scorri",
-    h1a: "Più recensioni a 5 stelle.",
-    h1b: "Zero lavoro in più.",
-    sub: "Recensioni, risposte e motivazione del team per ristoranti, caffè e bar — in automatico.",
-    bookText: "Iniziamo ora · call gratuita di 10 minuti",
-    bookBtn: "Prenota",
-    cardsTitle: "Perché serve al tuo locale",
-    cards: [
-      { src: "Atipico Duomo", sub: "Cliente VoxAI · Milano", text: "“Cambia completamente la corsa digitale tra i ristoranti.”", name: "Errico", role: "Titolare", badge: "★★★★★" },
-      { src: "BrightLocal", sub: "Consumer Review Survey 2026", text: "Il 97% delle persone legge le recensioni prima di scegliere un locale.", name: "97%", role: "legge prima le recensioni" },
-      { src: "BrightLocal", sub: "Consumer Review Survey 2026", text: "L'89% dei clienti si aspetta che il titolare risponda alle recensioni.", name: "89%", role: "si aspetta una risposta" },
-      { src: "GatherUp", sub: "Dati recensioni ristoranti", text: "Il 53% dei clienti lascia raramente o mai una recensione. I clienti felici restano in silenzio.", name: "53%", role: "resta in silenzio" },
-      { src: "SOCi", sub: "Studio sulle risposte", text: "I ristoranti rispondono solo al 13% delle recensioni.", name: "13%", role: "riceve una risposta" }
+    "nav": [
+      "Home",
+      "Servizi",
+      "FAQ"
     ],
-    founderKicker: "Fondatore",
-    founderTitle: "Ascolta il fondatore",
-    founderSub: "Un breve messaggio di Mert Atabey: perché abbiamo creato VoxAI e come funziona per il tuo locale.",
-    founderName: "Mert Atabey",
-    founderRole: "Fondatore, VoxAI",
-    founderPlay: "Guarda il video",
-    servicesKicker: "Servizi",
-    servicesTitle: "Un unico sistema che trasforma le recensioni in crescita.",
-    servicesSub: "Inizia con un servizio. Aggiungine altri quando vuoi. Disdici con un clic.",
-    services: [
-      { icon: "◎", name: "Chip NFC", desc: "Un tocco sul tavolo apre la tua pagina recensioni Google. Niente app, niente QR, niente ricerche.", price: "€5", per: "a chip", tag: "" },
-      { icon: "◈", name: "Report Mensile", desc: "Ogni mese la nostra AI legge tutte le tue recensioni e ti scrive cosa amano i clienti e cosa migliorare.", price: "€5", per: "/mese", tag: "" },
-      { icon: "⚡", name: "Lightning Vox", desc: "Una risposta AI personalizzata a ogni nuova recensione. I clienti si sentono ascoltati, il profilo resta attivo.", price: "€25", per: "/mese", tag: "In arrivo" },
-      { icon: "✦", name: "Staff Incentive", desc: "Contiamo ogni menzione positiva di ogni membro dello staff. Il 1° del mese ricevi la classifica — il bonus lo decidi tu.", price: "€50", per: "/mese", tag: "" }
+    "cta": "Inizia ora",
+    "bookCall": "Prenota una call 📅",
+    "tagline": "La voce della tua reputazione",
+    "scroll": "Scorri",
+    "h1a": "Più recensioni a 5 stelle.",
+    "h1b": "Zero lavoro in più.",
+    "sub": "Recensioni, risposte e motivazione del team per ristoranti, caffè e bar — in automatico.",
+    "bookText": "Iniziamo ora · call gratuita di 15 minuti",
+    "bookBtn": "Prenota",
+    "cardsTitle": "Perché serve al tuo locale",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "Cliente VoxAI · Milano",
+        "text": "“Cambia completamente la corsa digitale tra i ristoranti.”",
+        "name": "Errico",
+        "role": "Titolare",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "Il 97% delle persone legge le recensioni prima di scegliere un locale.",
+        "name": "97%",
+        "role": "legge prima le recensioni"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "L'89% dei clienti si aspetta che il titolare risponda alle recensioni.",
+        "name": "89%",
+        "role": "si aspetta una risposta"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Dati recensioni ristoranti",
+        "text": "Il 53% dei clienti lascia raramente o mai una recensione. I clienti felici restano in silenzio.",
+        "name": "53%",
+        "role": "resta in silenzio"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Studio sulle risposte",
+        "text": "I ristoranti rispondono solo al 13% delle recensioni.",
+        "name": "13%",
+        "role": "riceve una risposta"
+      }
     ],
-    faqKicker: "FAQ",
-    faqTitle: "Domande e risposte.",
-    faq: [
-      { q: "Quanto dura l'attivazione?", a: "Circa 5 minuti. Registriamo il tuo locale e il primo report arriva all'inizio del mese successivo." },
-      { q: "I clienti devono scaricare un'app?", a: "No. Il chip NFC apre direttamente la tua pagina recensioni Google su qualsiasi smartphone recente." },
-      { q: "Posso disdire quando voglio?", a: "Sì. Provalo per un mese e disdici con un clic. Nessun contratto." },
-      { q: "Scrivete o comprate recensioni?", a: "Mai. Ogni recensione arriva dai tuoi veri clienti. Noi rendiamo facile lasciarla e ti aiutiamo a capirle e a rispondere." },
-      { q: "In che lingue lavorate?", a: "Report ed email arrivano nella tua lingua: italiano, inglese, turco, spagnolo, francese o tedesco." },
-      { q: "Cosa succede nella call di 10 minuti?", a: "Guardiamo insieme il tuo profilo Google, ti mostriamo un report reale e scegliamo i servizi giusti per il tuo locale." }
+    "founderKicker": "Fondatore",
+    "founderTitle": "Ascolta il fondatore",
+    "founderSub": "Un breve messaggio di Mert Atabey: perché abbiamo creato VoxAI e come funziona per il tuo locale.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Fondatore, VoxAI",
+    "founderPlay": "Guarda il video",
+    "servicesKicker": "Servizi",
+    "servicesTitle": "Un unico sistema che trasforma le recensioni in crescita.",
+    "servicesSub": "Inizia con un servizio. Aggiungine altri quando vuoi. Disdici con un clic.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "Chip NFC",
+        "desc": "Un tocco sul tavolo apre la tua pagina recensioni Google. Niente app, niente QR, niente ricerche.",
+        "price": "€5",
+        "per": "a chip",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Report Mensile",
+        "desc": "Ogni mese la nostra AI legge tutte le tue recensioni e ti scrive cosa amano i clienti e cosa migliorare.",
+        "price": "€5",
+        "per": "/mese",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "Una risposta AI personalizzata a ogni nuova recensione. I clienti si sentono ascoltati, il profilo resta attivo.",
+        "price": "€25",
+        "per": "/mese",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "Contiamo ogni menzione positiva di ogni membro dello staff. Il 1° del mese ricevi la classifica — il bonus lo decidi tu.",
+        "price": "€50",
+        "per": "/mese",
+        "page": "staff-incentive"
+      }
     ],
-    finalTitle: "Riempiamo il tuo locale di recensioni a 5 stelle.",
-    finalSub: "Una call di 10 minuti. Nessun impegno.",
-    footer: "© 2026 VoxAI · Milano"
+    "learnMore": "Scopri di più →",
+    "bundle": {
+      "pre": "🎁 Tutti e tre i servizi a",
+      "old": "€80",
+      "now": "€70/mese"
+    },
+    "faqKicker": "FAQ",
+    "faqTitle": "Domande e risposte.",
+    "faq": [
+      {
+        "q": "Quanto dura l'attivazione?",
+        "a": "Circa 5 minuti. Registriamo il tuo locale e il primo report arriva all'inizio del mese successivo."
+      },
+      {
+        "q": "I clienti devono scaricare un'app?",
+        "a": "No. Il chip NFC apre direttamente la tua pagina recensioni Google su qualsiasi smartphone recente."
+      },
+      {
+        "q": "Posso disdire quando voglio?",
+        "a": "Sì. Provalo per un mese e disdici con un clic."
+      },
+      {
+        "q": "Scrivete o comprate recensioni?",
+        "a": "Mai. Ogni recensione arriva dai tuoi veri clienti. Noi rendiamo facile lasciarla e ti aiutiamo a capirle e a rispondere."
+      },
+      {
+        "q": "In che lingue lavorate?",
+        "a": "Report ed email arrivano nella tua lingua: italiano, inglese, turco, spagnolo, francese o tedesco."
+      },
+      {
+        "q": "Cosa succede nella call di 15 minuti?",
+        "a": "Guardiamo insieme il tuo profilo Google, ti mostriamo un report reale e scegliamo i servizi giusti per il tuo locale."
+      }
+    ],
+    "finalTitle": "Riempiamo il tuo locale di recensioni a 5 stelle.",
+    "finalSub": "Una call di 15 minuti. Nessun impegno.",
+    "footer": "© 2026 VoxAI · Milano",
+    "whyTitle": "Perché ti serve",
+    "howTitle": "Come funziona",
+    "gainTitle": "Cosa ottieni",
+    "getStarted": "Inizia ora",
+    "cancelNote": "Disdici quando vuoi",
+    "backAll": "← Tutti i servizi",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Report Mensile",
+        "title": "Sai esattamente cosa pensano i tuoi clienti. Ogni mese.",
+        "sub": "La nostra AI legge ogni recensione Google e la trasforma in un report chiaro nella tua casella email.",
+        "why": "Le tue recensioni sono piene di consigli gratuiti, ma nessuno ha il tempo di leggerne centinaia. La stessa lamentela può farti perdere clienti per mesi prima che tu te ne accorga.",
+        "steps": [
+          {
+            "t": "Vox legge ogni recensione",
+            "d": "La nostra AI altamente addestrata, Vox, analizza ogni singola recensione che ricevi su Google."
+          },
+          {
+            "t": "Un report chiaro al mese",
+            "d": "Ogni mese Vox trasforma le recensioni del mese precedente in un unico report chiaro: una tabella di metriche, cosa è andato bene, cosa è andato male e un'analisi dettagliata di cosa dicono davvero i tuoi clienti."
+          },
+          {
+            "t": "Consigli da mettere in pratica",
+            "d": "Poi ti dice cosa fare: consigli pratici e su misura per risolvere i problemi ricorrenti e ottenere più recensioni con molte stelle."
+          }
+        ],
+        "gains": [
+          "📈 L'andamento del tuo voto e delle recensioni, mese per mese",
+          "✅ Ciò che i clienti amano di più, per farne ancora di più",
+          "🛠 Un'analisi rapida delle recensioni negative",
+          "💡 Suggerimenti concreti per migliorare il servizio",
+          "⏱ Zero tempo passato a leggere recensioni"
+        ],
+        "price": "€5",
+        "per": "/mese"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Ogni recensione ha una risposta. Entro un'ora.",
+        "sub": "Una risposta personale a ogni nuova recensione Google, nella lingua del cliente e nel tuo stile.",
+        "why": "I locali che rispondono fanno sentire ascoltati i propri clienti. Rispondere alle recensioni Google aiuta anche la SEO locale, così diventi più visibile online. Ma rispondere a ogni recensione richiede tempo che non hai.",
+        "steps": [
+          {
+            "t": "Collega Google una volta",
+            "d": "Un clic nella finestra di autorizzazione di Google. È tutta l'attivazione."
+          },
+          {
+            "t": "Scegli il tuo tono",
+            "d": "Professionale, Amichevole, Elegante o Giovane e informale. Ogni risposta suona come te."
+          },
+          {
+            "t": "Rispondiamo ogni ora",
+            "d": "Le recensioni positive ricevono una risposta in automatico. Quelle negative vengono scritte con più cura e controllate prima della pubblicazione."
+          }
+        ],
+        "gains": [
+          "💬 Ogni cliente riceve una risposta",
+          "🔎 Chi risponde si posiziona meglio ed è più visibile su Google",
+          "🛡 Le recensioni negative gestite nel modo migliore",
+          "🌍 Risposte nella lingua del cliente",
+          "🎨 Il tuo tono, mai un modello"
+        ],
+        "price": "€25",
+        "per": "/mese"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "Trasforma il buon servizio in più recensioni a 5 stelle.",
+        "sub": "Contiamo quante recensioni lodano ogni membro del tuo team e ti inviamo la classifica ogni mese.",
+        "why": "Il tuo staff è il motivo per cui i clienti lasciano 5 stelle, ma il suo impegno di solito resta invisibile. Quando il team sa che il buon servizio viene notato e premiato, serve meglio e chiede ai clienti di lasciare una recensione.",
+        "steps": [
+          {
+            "t": "Aggiungi il tuo team",
+            "d": "Nomi e soprannomi che usano i clienti (es. Giuseppe, Peppe)."
+          },
+          {
+            "t": "Leggiamo ogni recensione",
+            "d": "La nostra AI conta solo le menzioni reali e positive di ogni persona."
+          },
+          {
+            "t": "Il 1° del mese ricevi la classifica",
+            "d": "Il bonus lo decidi tu, al conteggio pensiamo noi."
+          }
+        ],
+        "gains": [
+          "🏆 Uno staff motivato che chiede recensioni",
+          "⭐ Più recensioni a 5 stelle",
+          "📊 Un servizio dello staff di qualità superiore",
+          "🤝 Una base chiara ed equa per i bonus"
+        ],
+        "price": "€50",
+        "per": "/mese"
+      }
+    }
+  },
+
+  tr: {
+    "nav": [
+      "Ana Sayfa",
+      "Hizmetler",
+      "SSS"
+    ],
+    "cta": "Hemen başla",
+    "bookCall": "Görüşme ayarla 📅",
+    "tagline": "İtibarınızın sesi",
+    "scroll": "Kaydır",
+    "h1a": "Daha fazla 5 yıldızlı yorum.",
+    "h1b": "Sıfır ekstra iş.",
+    "sub": "Restoranlar, kafeler ve barlar için yorumlar, cevaplar ve ekip motivasyonu — otomatik olarak.",
+    "bookText": "Hemen başlayalım · ücretsiz 15 dakikalık görüşme",
+    "bookBtn": "Görüşme ayarla",
+    "cardsTitle": "İşletmelerin buna neden ihtiyacı var",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "VoxAI müşterisi · Milano",
+        "text": "“Restoranlar arasındaki dijital yarışı tamamen değiştiriyor.”",
+        "name": "Errico",
+        "role": "İşletme sahibi",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "İnsanların %97'si yerel bir işletme seçmeden önce yorumları okuyor.",
+        "name": "%97",
+        "role": "önce yorumları okuyor"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "Tüketicilerin %89'u işletme sahiplerinin yorumlara cevap vermesini bekliyor.",
+        "name": "%89",
+        "role": "cevap bekliyor"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Restoran yorum verileri",
+        "text": "Misafirlerin %53'ü nadiren ya da hiç yorum bırakmıyor. Mutlu misafirler sessiz kalıyor.",
+        "name": "%53",
+        "role": "sessiz kalıyor"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Yorum cevaplama araştırması",
+        "text": "Restoranlar yorumlarının yalnızca %13'üne cevap veriyor.",
+        "name": "%13",
+        "role": "cevap alıyor"
+      }
+    ],
+    "founderKicker": "Kurucu",
+    "founderTitle": "Kurucudan dinleyin",
+    "founderSub": "Mert Atabey'den kısa bir mesaj: VoxAI'yi neden kurduk ve işletmeniz için nasıl çalışıyor.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Kurucu, VoxAI",
+    "founderPlay": "Videoyu izle",
+    "servicesKicker": "Hizmetler",
+    "servicesTitle": "Yorumları büyümeye dönüştüren tek sistem.",
+    "servicesSub": "Bir hizmetle başlayın. İstediğiniz zaman yenisini ekleyin. Tek tıkla iptal edin.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "NFC Çipler",
+        "desc": "Masadaki tek bir dokunuş Google yorum sayfanızı açar. Uygulama yok, QR kod yok, arama yok.",
+        "price": "€5",
+        "per": "çip başına",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Aylık Rapor",
+        "desc": "Her ay yapay zekâmız tüm Google yorumlarınızı okur; misafirlerin neyi sevdiğini ve neyi düzeltmeniz gerektiğini e-postayla iletir.",
+        "price": "€5",
+        "per": "/ay",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "Her yeni Google yorumuna kişisel bir yapay zekâ cevabı. Misafirler dinlendiğini hisseder, profiliniz aktif kalır.",
+        "price": "€25",
+        "per": "/ay",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "Her çalışanınızdan bahseden olumlu yorumları sayarız. Ayın 1'inde sıralamayı alırsınız — primi siz belirlersiniz.",
+        "price": "€50",
+        "per": "/ay",
+        "page": "staff-incentive"
+      }
+    ],
+    "learnMore": "Detaylar →",
+    "bundle": {
+      "pre": "🎁 Üç hizmetin hepsi",
+      "old": "€80",
+      "now": "€70/ay"
+    },
+    "faqKicker": "SSS",
+    "faqTitle": "Sorular ve cevaplar.",
+    "faq": [
+      {
+        "q": "Kurulum ne kadar sürer?",
+        "a": "Yaklaşık 5 dakika. İşletmenizi kaydederiz, ilk raporunuz gelecek ayın başında gelir."
+      },
+      {
+        "q": "Misafirlerimin bir uygulamaya ihtiyacı var mı?",
+        "a": "Hayır. NFC çip, Google yorum sayfanızı her modern telefonda doğrudan açar."
+      },
+      {
+        "q": "İstediğim zaman iptal edebilir miyim?",
+        "a": "Evet. Bir ay deneyin, tek tıkla iptal edin."
+      },
+      {
+        "q": "Yorum yazıyor ya da satın alıyor musunuz?",
+        "a": "Asla. Her yorum gerçek misafirlerinizden gelir. Biz yorum bırakmalarını kolaylaştırır, yorumları anlamanıza ve cevaplamanıza yardım ederiz."
+      },
+      {
+        "q": "Hangi dilleri destekliyorsunuz?",
+        "a": "Raporlar ve e-postalar sizin dilinizde gönderilir: İngilizce, İtalyanca, Türkçe, İspanyolca, Fransızca veya Almanca."
+      },
+      {
+        "q": "15 dakikalık görüşmede ne oluyor?",
+        "a": "Google profilinize birlikte bakarız, size gerçek bir rapor gösterir ve işletmenize uygun hizmetleri seçeriz."
+      }
+    ],
+    "finalTitle": "İşletmenizi 5 yıldızlı yorumlarla dolduralım.",
+    "finalSub": "Tek bir 15 dakikalık görüşme. Hiçbir taahhüt yok.",
+    "footer": "© 2026 VoxAI · Milano",
+    "whyTitle": "Neden ihtiyacınız var",
+    "howTitle": "Nasıl çalışır",
+    "gainTitle": "Ne kazanırsınız",
+    "getStarted": "Hemen başla",
+    "cancelNote": "İstediğiniz zaman iptal edin",
+    "backAll": "← Tüm hizmetler",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Aylık Rapor",
+        "title": "Misafirlerinizin ne düşündüğünü tam olarak bilin. Her ay.",
+        "sub": "Yapay zekâmız her Google yorumunu okur ve e-posta kutunuza net bir rapor olarak gönderir.",
+        "why": "Yorumlarınız ücretsiz tavsiyelerle dolu, ama kimsenin yüzlercesini okuyacak vakti yok. Aynı şikâyet, siz fark edene kadar aylarca sessizce müşteri kaybettirebilir.",
+        "steps": [
+          {
+            "t": "Vox her yorumu okur",
+            "d": "Yüksek eğitimli yapay zekâmız Vox, Google'da aldığınız her yorumu tek tek analiz eder."
+          },
+          {
+            "t": "Ayda bir net rapor",
+            "d": "Vox her ay geçen ayın yorumlarını tek bir net rapora dönüştürür: bir metrik tablosu, neyin iyi gittiği, neyin kötü gittiği ve müşterilerinizin gerçekte ne söylediğinin detaylı analizi."
+          },
+          {
+            "t": "Uygulanabilir tavsiyeler",
+            "d": "Sonra ne yapmanız gerektiğini söyler: tekrarlayan sorunları çözmek ve daha fazla yüksek puanlı yorum kazanmak için pratik, size özel tavsiyeler."
+          }
+        ],
+        "gains": [
+          "📈 Puanınızın ve yorumlarınızın aydan aya gidişatı",
+          "✅ Misafirlerin en çok sevdikleri, daha fazlasını yapmanız için",
+          "🛠 Olumsuz yorumlarınızın hızlı analizi",
+          "💡 Hizmetinizi geliştirmek için somut öneriler",
+          "⏱ Yorum okumaya sıfır zaman"
+        ],
+        "price": "€5",
+        "per": "/ay"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Her yoruma cevap. Bir saat içinde.",
+        "sub": "Her yeni Google yorumuna, misafirin dilinde ve sizin tarzınızda kişisel bir cevap.",
+        "why": "Cevap veren işletmeler misafirlerine dinlendiklerini hissettirir. Google yorumlarına cevap vermek yerel SEO'nuzu da destekler, böylece internette daha görünür olursunuz. Ama her yoruma cevap vermek, sizde olmayan bir zaman ister.",
+        "steps": [
+          {
+            "t": "Google'ı bir kez bağlayın",
+            "d": "Google'ın kendi izin penceresinde tek bir tık. Kurulumun hepsi bu."
+          },
+          {
+            "t": "Tarzınızı seçin",
+            "d": "Profesyonel, Samimi, Zarif ya da Genç ve rahat. Her cevap sizin gibi konuşur."
+          },
+          {
+            "t": "Her saat cevap veririz",
+            "d": "Olumlu yorumlar otomatik olarak cevaplanır. Olumsuz olanlar ekstra özenle yazılır ve yayınlanmadan önce kontrol edilir."
+          }
+        ],
+        "gains": [
+          "💬 Her misafir bir cevap alır",
+          "🔎 Cevap veren işletmeler Google'da daha üst sırada ve daha görünür",
+          "🛡 Olumsuz yorumlar en doğru şekilde ele alınır",
+          "🌍 Misafirin kendi dilinde cevaplar",
+          "🎨 Sizin tarzınız, asla bir şablon değil"
+        ],
+        "price": "€25",
+        "per": "/ay"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "İyi hizmeti daha fazla 5 yıldızlı yoruma dönüştürün.",
+        "sub": "Ekibinizden her kişinin yorumlarda kaç kez övüldüğünü sayar, sıralamayı her ay size göndeririz.",
+        "why": "Misafirlerin 5 yıldız bırakmasının sebebi ekibiniz, ama emekleri genelde görünmez kalır. Ekip, iyi hizmetin fark edilip ödüllendirildiğini bildiğinde daha iyi hizmet verir ve misafirlerden yorum ister.",
+        "steps": [
+          {
+            "t": "Ekibinizi ekleyin",
+            "d": "İsimler ve misafirlerin kullandığı takma adlar (örn. Mehmet, Memo)."
+          },
+          {
+            "t": "Her yorumu okuruz",
+            "d": "Yapay zekâmız her kişi için sadece gerçek ve olumlu bahsedilmeleri sayar."
+          },
+          {
+            "t": "Ayın 1'inde sıralamayı alırsınız",
+            "d": "Primi siz belirlersiniz, saymayı biz yaparız."
+          }
+        ],
+        "gains": [
+          "🏆 Yorum isteyen motive bir ekip",
+          "⭐ Daha fazla 5 yıldızlı yorum",
+          "📊 Ekibinizin hizmet kalitesinde artış",
+          "🤝 Primler için adil ve net bir temel"
+        ],
+        "price": "€50",
+        "per": "/ay"
+      }
+    }
+  },
+
+  es: {
+    "nav": [
+      "Inicio",
+      "Servicios",
+      "FAQ"
+    ],
+    "cta": "Empieza ahora",
+    "bookCall": "Reserva una llamada 📅",
+    "tagline": "La voz de tu reputación",
+    "scroll": "Desliza",
+    "h1a": "Más reseñas de 5 estrellas.",
+    "h1b": "Cero trabajo extra.",
+    "sub": "Reseñas, respuestas y motivación del equipo para restaurantes, cafeterías y bares — en piloto automático.",
+    "bookText": "Empecemos ya · llamada gratuita de 15 minutos",
+    "bookBtn": "Reservar",
+    "cardsTitle": "Por qué lo necesitan los locales",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "Cliente de VoxAI · Milán",
+        "text": "“Esto cambia por completo la carrera digital entre restaurantes.”",
+        "name": "Errico",
+        "role": "Propietario",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "El 97% de las personas lee reseñas antes de elegir un negocio local.",
+        "name": "97%",
+        "role": "lee reseñas antes"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "El 89% de los consumidores espera que los propietarios respondan a las reseñas.",
+        "name": "89%",
+        "role": "espera una respuesta"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Datos de reseñas de restaurantes",
+        "text": "El 53% de los comensales rara vez o nunca deja una reseña. Los clientes contentos se quedan callados.",
+        "name": "53%",
+        "role": "se queda callado"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Estudio de respuestas",
+        "text": "Los restaurantes responden solo al 13% de sus reseñas.",
+        "name": "13%",
+        "role": "recibe respuesta"
+      }
+    ],
+    "founderKicker": "Fundador",
+    "founderTitle": "Escucha al fundador",
+    "founderSub": "Un breve mensaje de Mert Atabey: por qué creamos VoxAI y cómo funciona para tu local.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Fundador, VoxAI",
+    "founderPlay": "Ver el vídeo",
+    "servicesKicker": "Servicios",
+    "servicesTitle": "Un único sistema que convierte las reseñas en crecimiento.",
+    "servicesSub": "Empieza con un servicio. Añade más cuando quieras. Cancela con un clic.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "Chips NFC",
+        "desc": "Un toque en la mesa abre tu página de reseñas de Google. Sin app, sin código QR, sin buscar.",
+        "price": "€5",
+        "per": "por chip",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Informe Mensual",
+        "desc": "Cada mes nuestra IA lee todas tus reseñas de Google y te envía por email lo que encanta a tus clientes y qué mejorar.",
+        "price": "€5",
+        "per": "/mes",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "Una respuesta personal con IA a cada nueva reseña de Google. Los clientes se sienten escuchados y tu perfil sigue activo.",
+        "price": "€25",
+        "per": "/mes",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "Contamos cada mención positiva de cada miembro del equipo. El día 1 recibes la clasificación — tú decides el bono.",
+        "price": "€50",
+        "per": "/mes",
+        "page": "staff-incentive"
+      }
+    ],
+    "learnMore": "Saber más →",
+    "bundle": {
+      "pre": "🎁 Los tres servicios por",
+      "old": "€80",
+      "now": "€70/mes"
+    },
+    "faqKicker": "FAQ",
+    "faqTitle": "Preguntas y respuestas.",
+    "faq": [
+      {
+        "q": "¿Cuánto tarda la configuración?",
+        "a": "Unos 5 minutos. Registramos tu local y tu primer informe llega a principios del mes siguiente."
+      },
+      {
+        "q": "¿Mis clientes necesitan una app?",
+        "a": "No. El chip NFC abre tu página de reseñas de Google directamente en cualquier móvil moderno."
+      },
+      {
+        "q": "¿Puedo cancelar cuando quiera?",
+        "a": "Sí. Pruébalo un mes y cancela con un clic."
+      },
+      {
+        "q": "¿Escribís o compráis reseñas?",
+        "a": "Nunca. Cada reseña viene de tus clientes reales. Les facilitamos dejarla y te ayudamos a entenderlas y responderlas."
+      },
+      {
+        "q": "¿Qué idiomas tenéis?",
+        "a": "Los informes y emails se envían en tu idioma: inglés, italiano, turco, español, francés o alemán."
+      },
+      {
+        "q": "¿Qué pasa en la llamada de 15 minutos?",
+        "a": "Miramos juntos tu perfil de Google, te enseñamos un informe real y elegimos los servicios que encajan con tu local."
+      }
+    ],
+    "finalTitle": "Llenemos tu local de reseñas de 5 estrellas.",
+    "finalSub": "Una llamada de 15 minutos. Sin compromiso.",
+    "footer": "© 2026 VoxAI · Milán",
+    "whyTitle": "Por qué lo necesitas",
+    "howTitle": "Cómo funciona",
+    "gainTitle": "Qué ganas",
+    "getStarted": "Empieza ahora",
+    "cancelNote": "Cancela cuando quieras",
+    "backAll": "← Todos los servicios",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Informe Mensual",
+        "title": "Sabe exactamente qué piensan tus clientes. Cada mes.",
+        "sub": "Nuestra IA lee cada reseña de Google y la convierte en un informe claro en tu bandeja de entrada.",
+        "why": "Tus reseñas están llenas de consejos gratuitos, pero nadie tiene tiempo de leer cientos. La misma queja puede hacerte perder clientes durante meses antes de que te des cuenta.",
+        "steps": [
+          {
+            "t": "Vox lee cada reseña",
+            "d": "Nuestra IA altamente entrenada, Vox, analiza cada una de las reseñas que recibes en Google."
+          },
+          {
+            "t": "Un informe claro al mes",
+            "d": "Cada mes, Vox convierte las reseñas del mes anterior en un informe claro: una tabla de métricas, lo que fue bien, lo que fue mal y un análisis detallado de lo que tus clientes dicen de verdad."
+          },
+          {
+            "t": "Consejos que puedes aplicar",
+            "d": "Después te dice qué hacer: consejos prácticos y a medida para resolver los problemas que se repiten y conseguir más reseñas con muchas estrellas."
+          }
+        ],
+        "gains": [
+          "📈 La evolución de tu valoración y reseñas, mes a mes",
+          "✅ Lo que más encanta a tus clientes, para hacer más de ello",
+          "🛠 Un análisis rápido de tus reseñas negativas",
+          "💡 Sugerencias concretas para mejorar tu servicio",
+          "⏱ Cero tiempo leyendo reseñas"
+        ],
+        "price": "€5",
+        "per": "/mes"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Cada reseña con respuesta. En menos de una hora.",
+        "sub": "Una respuesta personal a cada nueva reseña de Google, en el idioma del cliente y con tu estilo.",
+        "why": "Los negocios que responden hacen que sus clientes se sientan escuchados. Responder a las reseñas de Google también ayuda a tu SEO local, así eres más visible en internet. Pero responder a cada reseña lleva un tiempo que no tienes.",
+        "steps": [
+          {
+            "t": "Conecta Google una vez",
+            "d": "Un clic en la ventana de permisos de Google. Esa es toda la configuración."
+          },
+          {
+            "t": "Elige tu tono",
+            "d": "Profesional, Cercano, Elegante o Joven y desenfadado. Cada respuesta suena como tú."
+          },
+          {
+            "t": "Respondemos cada hora",
+            "d": "Las reseñas positivas reciben respuesta automática. Las negativas se escriben con más cuidado y se revisan antes de publicarse."
+          }
+        ],
+        "gains": [
+          "💬 Cada cliente recibe una respuesta",
+          "🔎 Quien responde posiciona mejor y es más visible en Google",
+          "🛡 Las reseñas negativas se gestionan de la mejor manera",
+          "🌍 Respuestas en el idioma del cliente",
+          "🎨 Tu tono, nunca una plantilla"
+        ],
+        "price": "€25",
+        "per": "/mes"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "Convierte el buen servicio en más reseñas de 5 estrellas.",
+        "sub": "Contamos cuántas reseñas elogian a cada miembro de tu equipo y te enviamos la clasificación cada mes.",
+        "why": "Tu equipo es la razón por la que los clientes dejan 5 estrellas, pero su esfuerzo suele ser invisible. Cuando el equipo sabe que el buen servicio se nota y se premia, atiende mejor y pide reseñas a los clientes.",
+        "steps": [
+          {
+            "t": "Añade tu equipo",
+            "d": "Nombres y apodos que usan los clientes (p. ej. José, Pepe)."
+          },
+          {
+            "t": "Leemos cada reseña",
+            "d": "Nuestra IA cuenta solo las menciones reales y positivas de cada persona."
+          },
+          {
+            "t": "El día 1 recibes la clasificación",
+            "d": "Tú decides el bono, nosotros contamos."
+          }
+        ],
+        "gains": [
+          "🏆 Un equipo motivado que pide reseñas",
+          "⭐ Más reseñas de 5 estrellas",
+          "📊 Mejor calidad de servicio del equipo",
+          "🤝 Una base justa y clara para los bonos"
+        ],
+        "price": "€50",
+        "per": "/mes"
+      }
+    }
+  },
+
+  fr: {
+    "nav": [
+      "Accueil",
+      "Services",
+      "FAQ"
+    ],
+    "cta": "Commencer",
+    "bookCall": "Réserver un appel 📅",
+    "tagline": "La voix de votre réputation",
+    "scroll": "Défiler",
+    "h1a": "Plus d’avis 5 étoiles.",
+    "h1b": "Zéro travail en plus.",
+    "sub": "Avis, réponses et motivation de l’équipe pour restaurants, cafés et bars — en pilote automatique.",
+    "bookText": "Commençons maintenant · appel gratuit de 15 minutes",
+    "bookBtn": "Réserver",
+    "cardsTitle": "Pourquoi les établissements en ont besoin",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "Client VoxAI · Milan",
+        "text": "“Cela change complètement la course numérique entre les restaurants.”",
+        "name": "Errico",
+        "role": "Propriétaire",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "97 % des gens lisent les avis avant de choisir un commerce local.",
+        "name": "97%",
+        "role": "lisent d’abord les avis"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "89 % des consommateurs attendent que le propriétaire réponde aux avis.",
+        "name": "89%",
+        "role": "attendent une réponse"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Données d’avis restaurants",
+        "text": "53 % des clients laissent rarement ou jamais un avis. Les clients satisfaits restent silencieux.",
+        "name": "53%",
+        "role": "restent silencieux"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Étude sur les réponses",
+        "text": "Les restaurants ne répondent qu’à 13 % de leurs avis.",
+        "name": "13%",
+        "role": "reçoivent une réponse"
+      }
+    ],
+    "founderKicker": "Fondateur",
+    "founderTitle": "Écoutez le fondateur",
+    "founderSub": "Un court message de Mert Atabey : pourquoi nous avons créé VoxAI et comment cela fonctionne pour votre établissement.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Fondateur, VoxAI",
+    "founderPlay": "Voir la vidéo",
+    "servicesKicker": "Services",
+    "servicesTitle": "Un seul système qui transforme les avis en croissance.",
+    "servicesSub": "Commencez par un service. Ajoutez-en quand vous voulez. Résiliez en un clic.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "Puces NFC",
+        "desc": "Un geste sur la table ouvre votre page d’avis Google. Pas d’appli, pas de QR code, pas de recherche.",
+        "price": "€5",
+        "per": "par puce",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Rapport Mensuel",
+        "desc": "Chaque mois, notre IA lit tous vos avis Google et vous envoie ce que vos clients adorent et ce qu’il faut améliorer.",
+        "price": "€5",
+        "per": "/mois",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "Une réponse IA personnalisée à chaque nouvel avis Google. Les clients se sentent écoutés, votre profil reste actif.",
+        "price": "€25",
+        "per": "/mois",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "Nous comptons chaque mention positive de chaque membre de l’équipe. Le 1er, vous recevez le classement — vous décidez de la prime.",
+        "price": "€50",
+        "per": "/mois",
+        "page": "staff-incentive"
+      }
+    ],
+    "learnMore": "En savoir plus →",
+    "bundle": {
+      "pre": "🎁 Les trois services pour",
+      "old": "€80",
+      "now": "€70/mois"
+    },
+    "faqKicker": "FAQ",
+    "faqTitle": "Vos questions, nos réponses.",
+    "faq": [
+      {
+        "q": "Combien de temps prend la mise en place ?",
+        "a": "Environ 5 minutes. Nous enregistrons votre établissement et votre premier rapport arrive au début du mois suivant."
+      },
+      {
+        "q": "Mes clients ont-ils besoin d’une appli ?",
+        "a": "Non. La puce NFC ouvre directement votre page d’avis Google sur n’importe quel smartphone récent."
+      },
+      {
+        "q": "Puis-je résilier à tout moment ?",
+        "a": "Oui. Essayez un mois et résiliez en un clic."
+      },
+      {
+        "q": "Écrivez-vous ou achetez-vous des avis ?",
+        "a": "Jamais. Chaque avis vient de vos vrais clients. Nous leur facilitons la tâche et vous aidons à comprendre les avis et à y répondre."
+      },
+      {
+        "q": "Quelles langues prenez-vous en charge ?",
+        "a": "Les rapports et e-mails sont envoyés dans votre langue : anglais, italien, turc, espagnol, français ou allemand."
+      },
+      {
+        "q": "Que se passe-t-il pendant l’appel de 15 minutes ?",
+        "a": "Nous regardons ensemble votre profil Google, vous montrons un vrai rapport et choisissons les services adaptés à votre établissement."
+      }
+    ],
+    "finalTitle": "Remplissons votre établissement d’avis 5 étoiles.",
+    "finalSub": "Un appel de 15 minutes. Sans engagement.",
+    "footer": "© 2026 VoxAI · Milan",
+    "whyTitle": "Pourquoi vous en avez besoin",
+    "howTitle": "Comment ça marche",
+    "gainTitle": "Ce que vous y gagnez",
+    "getStarted": "Commencer",
+    "cancelNote": "Résiliable à tout moment",
+    "backAll": "← Tous les services",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Rapport Mensuel",
+        "title": "Sachez exactement ce que pensent vos clients. Chaque mois.",
+        "sub": "Notre IA lit chaque avis Google et le transforme en un rapport clair dans votre boîte mail.",
+        "why": "Vos avis regorgent de conseils gratuits, mais personne n’a le temps d’en lire des centaines. La même plainte peut vous faire perdre des clients pendant des mois avant que vous ne la remarquiez.",
+        "steps": [
+          {
+            "t": "Vox lit chaque avis",
+            "d": "Notre IA très entraînée, Vox, analyse chacun des avis que vous recevez sur Google."
+          },
+          {
+            "t": "Un rapport clair par mois",
+            "d": "Chaque mois, Vox transforme les avis du mois précédent en un rapport clair : un tableau de métriques, ce qui a bien marché, ce qui a moins bien marché et une analyse détaillée de ce que disent vraiment vos clients."
+          },
+          {
+            "t": "Des conseils à appliquer",
+            "d": "Ensuite, il vous dit quoi faire : des conseils pratiques et sur mesure pour régler les problèmes récurrents et obtenir plus d’avis bien notés."
+          }
+        ],
+        "gains": [
+          "📈 L’évolution de votre note et de vos avis, mois après mois",
+          "✅ Ce que vos clients préfèrent, pour en faire plus",
+          "🛠 Une analyse rapide de vos avis négatifs",
+          "💡 Des suggestions concrètes pour améliorer votre service",
+          "⏱ Zéro temps passé à lire des avis"
+        ],
+        "price": "€5",
+        "per": "/mois"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Chaque avis a sa réponse. En moins d’une heure.",
+        "sub": "Une réponse personnelle à chaque nouvel avis Google, dans la langue du client et dans votre style.",
+        "why": "Les établissements qui répondent font que leurs clients se sentent écoutés. Répondre aux avis Google soutient aussi votre SEO local, et vous rend plus visible en ligne. Mais répondre à chaque avis demande un temps que vous n’avez pas.",
+        "steps": [
+          {
+            "t": "Connectez Google une fois",
+            "d": "Un clic dans la fenêtre d’autorisation de Google. C’est toute la mise en place."
+          },
+          {
+            "t": "Choisissez votre ton",
+            "d": "Professionnel, Chaleureux, Élégant ou Jeune et décontracté. Chaque réponse vous ressemble."
+          },
+          {
+            "t": "Nous répondons toutes les heures",
+            "d": "Les avis positifs reçoivent une réponse automatique. Les négatifs sont rédigés avec plus de soin et vérifiés avant publication."
+          }
+        ],
+        "gains": [
+          "💬 Chaque client reçoit une réponse",
+          "🔎 Les établissements qui répondent sont mieux classés et plus visibles sur Google",
+          "🛡 Les avis négatifs traités de la meilleure façon",
+          "🌍 Des réponses dans la langue du client",
+          "🎨 Votre ton, jamais un modèle"
+        ],
+        "price": "€25",
+        "per": "/mois"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "Transformez un bon service en plus d’avis 5 étoiles.",
+        "sub": "Nous comptons combien d’avis félicitent chaque membre de votre équipe et vous envoyons le classement chaque mois.",
+        "why": "Votre équipe est la raison pour laquelle les clients laissent 5 étoiles, mais ses efforts restent souvent invisibles. Quand l’équipe sait que le bon service est remarqué et récompensé, elle sert mieux et demande des avis aux clients.",
+        "steps": [
+          {
+            "t": "Ajoutez votre équipe",
+            "d": "Les noms et surnoms utilisés par les clients (ex. Jean-Baptiste, JB)."
+          },
+          {
+            "t": "Nous lisons chaque avis",
+            "d": "Notre IA ne compte que les mentions réelles et positives de chaque personne."
+          },
+          {
+            "t": "Le 1er, vous recevez le classement",
+            "d": "Vous décidez de la prime, nous comptons."
+          }
+        ],
+        "gains": [
+          "🏆 Une équipe motivée qui demande des avis",
+          "⭐ Plus d’avis 5 étoiles",
+          "📊 Une meilleure qualité de service de l’équipe",
+          "🤝 Une base juste et claire pour les primes"
+        ],
+        "price": "€50",
+        "per": "/mois"
+      }
+    }
+  },
+
+  de: {
+    "nav": [
+      "Start",
+      "Leistungen",
+      "FAQ"
+    ],
+    "cta": "Jetzt starten",
+    "bookCall": "Gespräch buchen 📅",
+    "tagline": "Die Stimme Ihres Rufs",
+    "scroll": "Scrollen",
+    "h1a": "Mehr 5-Sterne-Bewertungen.",
+    "h1b": "Null Mehraufwand.",
+    "sub": "Bewertungen, Antworten und Teammotivation für Restaurants, Cafés und Bars — vollautomatisch.",
+    "bookText": "Jetzt starten · kostenloses 15-Minuten-Gespräch",
+    "bookBtn": "Buchen",
+    "cardsTitle": "Warum Betriebe das brauchen",
+    "cards": [
+      {
+        "src": "Atipico Duomo",
+        "sub": "VoxAI-Kunde · Mailand",
+        "text": "“Das verändert das digitale Rennen unter Restaurants komplett.”",
+        "name": "Errico",
+        "role": "Inhaber",
+        "badge": "★★★★★"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "97 % der Menschen lesen Bewertungen, bevor sie ein lokales Geschäft wählen.",
+        "name": "97%",
+        "role": "lesen zuerst Bewertungen"
+      },
+      {
+        "src": "BrightLocal",
+        "sub": "Consumer Review Survey 2026",
+        "text": "89 % der Verbraucher erwarten, dass Inhaber auf Bewertungen antworten.",
+        "name": "89%",
+        "role": "erwarten eine Antwort"
+      },
+      {
+        "src": "GatherUp",
+        "sub": "Restaurant-Bewertungsdaten",
+        "text": "53 % der Gäste hinterlassen selten oder nie eine Bewertung. Zufriedene Gäste bleiben still.",
+        "name": "53%",
+        "role": "bleiben still"
+      },
+      {
+        "src": "SOCi",
+        "sub": "Studie zu Antworten",
+        "text": "Restaurants antworten nur auf 13 % ihrer Bewertungen.",
+        "name": "13%",
+        "role": "bekommen eine Antwort"
+      }
+    ],
+    "founderKicker": "Gründer",
+    "founderTitle": "Hören Sie den Gründer",
+    "founderSub": "Eine kurze Nachricht von Mert Atabey: warum wir VoxAI gegründet haben und wie es für Ihren Betrieb funktioniert.",
+    "founderName": "Mert Atabey",
+    "founderRole": "Gründer, VoxAI",
+    "founderPlay": "Video ansehen",
+    "servicesKicker": "Leistungen",
+    "servicesTitle": "Ein System, das Bewertungen in Wachstum verwandelt.",
+    "servicesSub": "Starten Sie mit einer Leistung. Fügen Sie jederzeit weitere hinzu. Mit einem Klick kündbar.",
+    "services": [
+      {
+        "icon": "◎",
+        "name": "NFC-Chips",
+        "desc": "Ein Tippen am Tisch öffnet Ihre Google-Bewertungsseite. Keine App, kein QR-Code, kein Suchen.",
+        "price": "€5",
+        "per": "pro Chip",
+        "page": ""
+      },
+      {
+        "icon": "📈",
+        "name": "Monatsbericht",
+        "desc": "Jeden Monat liest unsere KI alle Ihre Google-Bewertungen und schickt Ihnen, was Gäste lieben und was Sie verbessern sollten.",
+        "price": "€5",
+        "per": "/Monat",
+        "page": "monthly-report"
+      },
+      {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "desc": "Eine persönliche KI-Antwort auf jede neue Google-Bewertung. Gäste fühlen sich gehört, Ihr Profil bleibt aktiv.",
+        "price": "€25",
+        "per": "/Monat",
+        "page": "lightning-vox"
+      },
+      {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "desc": "Wir zählen jede positive Erwähnung jedes Mitarbeiters. Am 1. bekommen Sie die Rangliste — den Bonus bestimmen Sie.",
+        "price": "€50",
+        "per": "/Monat",
+        "page": "staff-incentive"
+      }
+    ],
+    "learnMore": "Mehr erfahren →",
+    "bundle": {
+      "pre": "🎁 Alle drei Leistungen für",
+      "old": "€80",
+      "now": "€70/Monat"
+    },
+    "faqKicker": "FAQ",
+    "faqTitle": "Fragen und Antworten.",
+    "faq": [
+      {
+        "q": "Wie lange dauert die Einrichtung?",
+        "a": "Etwa 5 Minuten. Wir registrieren Ihren Betrieb, und Ihr erster Bericht kommt Anfang des nächsten Monats."
+      },
+      {
+        "q": "Brauchen meine Gäste eine App?",
+        "a": "Nein. Der NFC-Chip öffnet Ihre Google-Bewertungsseite direkt auf jedem modernen Smartphone."
+      },
+      {
+        "q": "Kann ich jederzeit kündigen?",
+        "a": "Ja. Testen Sie einen Monat und kündigen Sie mit einem Klick."
+      },
+      {
+        "q": "Schreiben oder kaufen Sie Bewertungen?",
+        "a": "Niemals. Jede Bewertung kommt von Ihren echten Gästen. Wir machen es ihnen leicht, eine zu hinterlassen, und helfen Ihnen, sie zu verstehen und zu beantworten."
+      },
+      {
+        "q": "Welche Sprachen unterstützen Sie?",
+        "a": "Berichte und E-Mails kommen in Ihrer Sprache: Englisch, Italienisch, Türkisch, Spanisch, Französisch oder Deutsch."
+      },
+      {
+        "q": "Was passiert im 15-Minuten-Gespräch?",
+        "a": "Wir schauen uns gemeinsam Ihr Google-Profil an, zeigen Ihnen einen echten Bericht und wählen die passenden Leistungen für Ihren Betrieb."
+      }
+    ],
+    "finalTitle": "Füllen wir Ihren Betrieb mit 5-Sterne-Bewertungen.",
+    "finalSub": "Ein 15-Minuten-Gespräch. Unverbindlich.",
+    "footer": "© 2026 VoxAI · Mailand",
+    "whyTitle": "Warum Sie es brauchen",
+    "howTitle": "So funktioniert es",
+    "gainTitle": "Was Sie gewinnen",
+    "getStarted": "Jetzt starten",
+    "cancelNote": "Jederzeit kündbar",
+    "backAll": "← Alle Leistungen",
+    "pages": {
+      "monthly-report": {
+        "icon": "📈",
+        "name": "Monatsbericht",
+        "title": "Wissen Sie genau, was Ihre Gäste denken. Jeden Monat.",
+        "sub": "Unsere KI liest jede Google-Bewertung und macht daraus einen klaren Bericht in Ihrem Postfach.",
+        "why": "Ihre Bewertungen sind voller kostenloser Ratschläge, aber niemand hat Zeit, Hunderte davon zu lesen. Dieselbe Beschwerde kann Sie monatelang still und leise Gäste kosten, bevor Sie sie bemerken.",
+        "steps": [
+          {
+            "t": "Vox liest jede Bewertung",
+            "d": "Unsere bestens trainierte KI Vox analysiert jede einzelne Bewertung, die Sie auf Google erhalten."
+          },
+          {
+            "t": "Ein klarer Bericht pro Monat",
+            "d": "Jeden Monat macht Vox aus den Bewertungen des Vormonats einen klaren Bericht: eine Kennzahlen-Tabelle, was gut lief, was schlecht lief, und eine detaillierte Analyse dessen, was Ihre Gäste wirklich sagen."
+          },
+          {
+            "t": "Ratschläge, die Sie umsetzen können",
+            "d": "Dann sagt er Ihnen, was zu tun ist: praktische, maßgeschneiderte Tipps, um wiederkehrende Probleme zu lösen und mehr gute Bewertungen zu gewinnen."
+          }
+        ],
+        "gains": [
+          "📈 Die Entwicklung Ihrer Bewertung, Monat für Monat",
+          "✅ Was Gäste am meisten lieben, damit Sie mehr davon machen",
+          "🛠 Eine schnelle Analyse Ihrer negativen Bewertungen",
+          "💡 Konkrete Vorschläge für besseren Service",
+          "⏱ Keine Zeit mehr mit Bewertungen-Lesen"
+        ],
+        "price": "€5",
+        "per": "/Monat"
+      },
+      "lightning-vox": {
+        "icon": "⚡",
+        "name": "Lightning Vox",
+        "title": "Jede Bewertung beantwortet. Innerhalb einer Stunde.",
+        "sub": "Eine persönliche Antwort auf jede neue Google-Bewertung, in der Sprache des Gastes und in Ihrem Stil.",
+        "why": "Betriebe, die antworten, geben ihren Gästen das Gefühl, gehört zu werden. Antworten auf Google-Bewertungen stärken außerdem Ihr lokales SEO, so werden Sie online sichtbarer. Aber auf jede Bewertung zu antworten kostet Zeit, die Sie nicht haben.",
+        "steps": [
+          {
+            "t": "Google einmal verbinden",
+            "d": "Ein Klick im Berechtigungsfenster von Google. Das ist die ganze Einrichtung."
+          },
+          {
+            "t": "Ihren Ton wählen",
+            "d": "Professionell, Freundlich, Elegant oder Jung & locker. Jede Antwort klingt nach Ihnen."
+          },
+          {
+            "t": "Wir antworten jede Stunde",
+            "d": "Positive Bewertungen werden automatisch beantwortet. Negative werden mit besonderer Sorgfalt geschrieben und vor dem Posten geprüft."
+          }
+        ],
+        "gains": [
+          "💬 Jeder Gast bekommt eine Antwort",
+          "🔎 Wer antwortet, rankt besser und ist auf Google sichtbarer",
+          "🛡 Negative Bewertungen werden bestmöglich behandelt",
+          "🌍 Antworten in der Sprache des Gastes",
+          "🎨 Ihr Ton, nie eine Vorlage"
+        ],
+        "price": "€25",
+        "per": "/Monat"
+      },
+      "staff-incentive": {
+        "icon": "🏆",
+        "name": "Staff Incentive",
+        "title": "Machen Sie guten Service zu mehr 5-Sterne-Bewertungen.",
+        "sub": "Wir zählen, wie viele Bewertungen jedes Teammitglied loben, und senden Ihnen jeden Monat die Rangliste.",
+        "why": "Ihr Team ist der Grund, warum Gäste 5 Sterne geben, aber sein Einsatz bleibt meist unsichtbar. Wenn das Team weiß, dass guter Service bemerkt und belohnt wird, bedient es besser und bittet Gäste um Bewertungen.",
+        "steps": [
+          {
+            "t": "Team hinzufügen",
+            "d": "Namen und Spitznamen, die Gäste verwenden (z. B. Johannes, Hannes)."
+          },
+          {
+            "t": "Wir lesen jede Bewertung",
+            "d": "Unsere KI zählt nur echte, positive Erwähnungen jeder Person."
+          },
+          {
+            "t": "Am 1. bekommen Sie die Rangliste",
+            "d": "Sie bestimmen den Bonus, wir zählen."
+          }
+        ],
+        "gains": [
+          "🏆 Ein motiviertes Team, das um Bewertungen bittet",
+          "⭐ Mehr 5-Sterne-Bewertungen",
+          "📊 Bessere Servicequalität Ihres Teams",
+          "🤝 Eine faire, klare Grundlage für Boni"
+        ],
+        "price": "€50",
+        "per": "/Monat"
+      }
+    }
   }
 };
 /* ===================== end of editable block ===================== */
@@ -178,6 +1482,17 @@ const SITE = {
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .25s,box-shadow .25s,filter .25s}
   .btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(47,163,230,.35),inset 0 1px 0 rgba(255,255,255,.35)}
   .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+  /* Services dropdown in the menu */
+  .dd{position:relative;display:flex}
+  .dd-menu{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,6px);min-width:210px;padding:8px;border-radius:18px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.96)!important;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:30}
+  .dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+  .dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .dd-menu a{display:flex;align-items:center;gap:10px;padding:10px 14px!important;border-radius:12px!important;font-size:14px;white-space:nowrap;background:none!important;color:#2a2f3a!important}
+  .dd-menu a:hover{background:rgba(26,74,156,.08)!important}
+  .dd-menu a i{font-style:normal;width:22px;text-align:center}
+  .btn.ghost{color:var(--ink);background:var(--glass-2)}
+  .btn.ghost:hover{background:#fff}
 
   /* hero poster */
   .hero{position:relative;height:92svh;min-height:560px;display:flex;flex-direction:column;align-items:center;padding-top:clamp(110px,16vh,170px);overflow:hidden;text-align:center}
@@ -277,6 +1592,38 @@ const SITE = {
   .svc .price b{font-size:36px;font-weight:600;letter-spacing:-.04em}
   .svc .price small{color:var(--muted);font-size:13px}
 
+  a.svc{cursor:pointer}
+  a.svc .more{font-size:13px;font-weight:600;color:var(--blue-1)}
+  .bundle{grid-column:2/5;border-radius:22px;padding:18px 26px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:500;text-align:center}
+  @media (max-width:1100px){.bundle{grid-column:1/-1}}
+  .bundle s{font-size:14px;color:var(--muted);font-weight:400}
+  .bundle b{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .burger,.mnav{display:none}
+
+  /* service pages */
+  section.block.sp{padding-top:130px}
+  .sp-back{display:inline-flex;margin-bottom:22px;font-size:14px;font-weight:500;color:var(--blue-1)}
+  .sp-hero{display:flex;flex-direction:column;align-items:flex-start;max-width:860px}
+  .sp-hero .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:var(--grad);box-shadow:0 10px 26px rgba(47,163,230,.35);margin-bottom:18px}
+  .sp-hero .lead{max-width:700px;font-size:18px}
+  .sp-tag{margin-top:24px;display:inline-flex;align-items:baseline;gap:8px;padding:12px 22px;border-radius:999px}
+  .sp-tag b{font-size:30px;font-weight:700;letter-spacing:-.03em}
+  .sp-tag small{font-size:14px;color:var(--muted)}
+  .sp-tag .sep{width:1px;height:18px;background:var(--line);margin:0 6px;align-self:center}
+  .sp-tag em{font-style:normal;font-size:14px;color:#22262f}
+  .sp-sec{margin-top:56px}
+  .sp-sec h3{font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.03em;margin-bottom:18px}
+  .sp-why{border-radius:26px;padding:28px 30px;font-size:17px;line-height:1.7;color:#22262f;max-width:900px}
+  .sp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .sp-step{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+  .sp-step .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;background:var(--grad)}
+  .sp-step b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+  .sp-step p{color:var(--muted);font-size:15px;line-height:1.6}
+  .sp-gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none}
+  .sp-gains li{border-radius:18px;padding:16px 20px;font-size:16px;line-height:1.5}
+  @media (max-width:860px){.sp-steps{grid-template-columns:1fr}.sp-gains{grid-template-columns:1fr}}
+
   /* faq */
   .faq{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
   .qa{border-radius:22px;overflow:hidden;transition:background .3s}
@@ -294,7 +1641,7 @@ const SITE = {
   footer{padding:16px max(5vw,18px) 36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;max-width:1340px;margin:0 auto}
   footer .logo{font-size:16px}
   footer .logo img{width:26px;height:26px}
-  footer a.mail:hover{color:var(--blue-1)}
+  footer a.mail:hover,footer .legal a:hover{color:var(--blue-1)}
 
   /* reveal */
   .rise{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -309,11 +1656,43 @@ const SITE = {
     header{padding:14px 16px;grid-template-columns:auto 1fr auto}
     nav.menu{justify-self:center}
     nav.menu a{padding:8px 12px;font-size:13px}
-    .right .btn.top{padding:10px 16px;font-size:13px}
+    .right .btn.top{padding:10px 14px;font-size:13px}
     .faq{grid-template-columns:1fr}
     .card{flex-basis:80%}
   }
   @media (max-width:600px){
+    .right .btn.call{display:none}
+    .right{gap:8px}
+    .burger{display:flex;flex-direction:column;justify-content:center;gap:4px;width:42px;height:42px;border-radius:50%;padding:0 12px;border:0;cursor:pointer}
+    .burger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+    header.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    header.open .burger i:nth-child(2){opacity:0}
+    header.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    .mnav{display:flex;flex-direction:column;gap:2px;position:absolute;left:12px;right:12px;top:calc(100% + 6px);padding:10px;border-radius:22px;background:rgba(255,255,255,.97)!important;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+    header.open .mnav{opacity:1;visibility:visible;transform:none}
+    .mnav>a:not(.btn){padding:13px 14px;border-radius:14px;font-size:16px;font-weight:500;color:var(--ink)}
+    .msub{display:flex;flex-direction:column;margin:-4px 0 4px 14px;padding-left:10px;border-left:2px solid var(--line)}
+    .msub a{display:flex;gap:10px;padding:10px 12px;font-size:15px;color:#2a2f3a}
+    .msub a i{font-style:normal;width:20px;text-align:center}
+    .mnav .btn{margin-top:8px;justify-content:center}
+    .book{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:24px}
+    .book>span{text-align:center}
+    .book .dot{display:none}
+    .book .btn{justify-content:center}
+    .svc{min-height:0;padding:22px;gap:10px}
+    .svc .price b{font-size:30px}
+    .bundle{grid-column:auto;font-size:15px;padding:14px 16px;gap:6px}
+    .sp-hero h2{font-size:34px}
+    .sp-hero .lead{font-size:16px}
+    .sp-hero .ico{width:54px;height:54px;font-size:26px;border-radius:17px}
+    .sp-tag{padding:10px 18px}
+    .sp-tag b{font-size:26px}
+    .sp-sec{margin-top:40px}
+    .sp-why{padding:20px;font-size:15.5px}
+    .sp-step{padding:20px}
+    .sp-gains li{padding:14px 16px;font-size:15px}
+    footer{flex-direction:column;text-align:center;gap:10px}
+    section.block.sp{padding-top:110px}
     nav.menu{display:none}
     header{grid-template-columns:auto 1fr}
     .logo span{display:none}
@@ -339,22 +1718,32 @@ const SITE = {
   <a class="logo" href="#home" aria-label="VoxAI home"><img class="L" alt=""><span>VoxAI</span></a>
   <nav class="menu glass">
     <a href="#home" class="active" data-nav="0"></a>
-    <a href="#services" data-nav="1"></a>
+    <div class="dd">
+      <a href="#services" data-nav="1"></a>
+      <div class="dd-menu glass" id="svcMenu"></div>
+    </div>
     <a href="#faq" data-nav="2"></a>
   </nav>
   <div class="right">
     <div class="lang" id="lang">
       <button type="button" aria-haspopup="true"><span id="langLabel">EN</span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></button>
-      <ul class="glass">
-        <li><button type="button" data-lang="en">English</button></li>
-        <li><button type="button" data-lang="it">Italiano</button></li>
-      </ul>
+      <ul class="glass" id="langList"></ul>
     </div>
-    <a class="btn primary top cal" target="_blank" rel="noopener" data-t="cta"></a>
+    <a class="btn ghost glass top call cal" target="_blank" rel="noopener" data-t="bookCall"></a>
+    <a class="btn primary top signup" data-t="cta"></a>
+    <button class="burger glass" type="button" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mnav glass" id="mnav">
+    <a href="#home" data-mnav="0"></a>
+    <a href="#services" data-mnav="1"></a>
+    <div class="msub" id="mSvc"></div>
+    <a href="#faq" data-mnav="2"></a>
+    <a class="btn ghost glass cal" target="_blank" rel="noopener" data-t="bookCall"></a>
   </div>
 </header>
 
 <main>
+<div id="homeView">
   <!-- HOME: brand poster -->
   <section class="hero" id="home">
     <p class="tagline" data-t="tagline"></p>
@@ -421,6 +1810,11 @@ const SITE = {
     <div class="faq" id="faqList"></div>
   </section>
 
+</div>
+
+<!-- SERVICE PAGES (#/monthly-report, #/lightning-vox, #/staff-incentive) -->
+<div id="pageView" hidden></div>
+
   <!-- FINAL CTA -->
   <section class="block final">
     <div class="panel glass rise">
@@ -439,6 +1833,7 @@ const SITE = {
 <footer>
   <a class="logo" href="#home"><img class="L" alt=""><span>VoxAI</span></a>
   <span data-t="footer"></span>
+  <span class="legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></span>
   <a class="mail" id="mail"></a>
 </footer>
 
@@ -450,6 +1845,8 @@ try{const s=localStorage.getItem("voxLang");if(s&&SITE[s])lang=s;}catch(e){}
 /* static wiring */
 document.querySelectorAll("img.L").forEach(i=>i.src=SITE.logo);
 document.querySelectorAll(".cal").forEach(a=>a.href=SITE.calendly);
+document.querySelectorAll(".signup").forEach(a=>a.href=SITE.signup);
+document.getElementById("langList").innerHTML=SITE.languages.map(([c,n])=>`<li><button type="button" data-lang="${c}">${n}</button></li>`).join("");
 const mail=document.getElementById("mail");mail.textContent=SITE.email;mail.href="mailto:"+SITE.email;
 const loom=document.getElementById("loom");loom.href=SITE.loom;
 const thumb=document.getElementById("loomThumb");
@@ -475,13 +1872,20 @@ function render(){
     </article>`}).join("");
   document.getElementById("dots").innerHTML=T.cards.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
 
-  document.getElementById("svcGrid").innerHTML=T.services.map(s=>`
-    <article class="svc glass rise">
+  /* service cards: the ones with a page are links, NFC Chips is not */
+  document.getElementById("svcGrid").innerHTML=T.services.map(s=>{
+    const inner=`
       <span class="ico">${s.icon}</span>
-      <h4>${esc(s.name)}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:""}</h4>
+      <h4>${esc(s.name)}</h4>
       <p>${esc(s.desc)}</p>
-      <div class="price"><b>${esc(s.price)}</b><small>${esc(s.per)}</small></div>
-    </article>`).join("");
+      ${s.page?`<span class="more">${esc(T.learnMore)}</span>`:""}
+      <div class="price"><b>${esc(s.price)}</b><small>${esc(s.per)}</small></div>`;
+    return s.page?`<a class="svc glass rise" href="#/${s.page}">${inner}</a>`:`<article class="svc glass rise">${inner}</article>`;
+  }).join("")+`<div class="bundle glass rise"><span>${esc(T.bundle.pre)}</span><s>${esc(T.bundle.old)}</s><b>${esc(T.bundle.now)}</b></div>`;
+  document.getElementById("mSvc").innerHTML=T.services.filter(s=>s.page).map(s=>`<a href="#/${s.page}"><i>${s.icon}</i>${esc(s.name)}</a>`).join("");
+  document.querySelectorAll("[data-mnav]").forEach(a=>a.textContent=T.nav[+a.dataset.mnav]);
+  document.getElementById("svcMenu").innerHTML=T.services.filter(s=>s.page).map(s=>`<a href="#/${s.page}"><i>${s.icon}</i>${esc(s.name)}</a>`).join("");
+  renderPage();
 
   document.getElementById("faqList").innerHTML=T.faq.map(f=>`
     <div class="qa glass rise"><button type="button" aria-expanded="false"><span>${esc(f.q)}</span><span class="plus">+</span></button><div class="a"><p>${esc(f.a)}</p></div></div>`).join("");
@@ -491,6 +1895,44 @@ function render(){
   });
   observe();
 }
+
+/* service pages: #/monthly-report, #/lightning-vox, #/staff-incentive */
+function currentPage(){const m=location.hash.match(/^#\/([a-z-]+)/);return m&&SITE[lang].pages[m[1]]?m[1]:null}
+function renderPage(){
+  const T=SITE[lang],key=currentPage(),home=document.getElementById("homeView"),view=document.getElementById("pageView");
+  if(!key){home.hidden=false;view.hidden=true;view.innerHTML="";return}
+  const P=T.pages[key];
+  home.hidden=true;view.hidden=false;
+  view.innerHTML=`<section class="block sp">
+    <a class="sp-back" href="#services">${esc(T.backAll)}</a>
+    <div class="sp-hero">
+      <span class="ico">${P.icon}</span>
+      <span class="kicker glass">${esc(P.name)}</span>
+      <h2>${esc(P.title)}</h2>
+      <p class="lead">${esc(P.sub)}</p>
+      <div class="sp-tag glass"><b>${esc(P.price)}</b><small>${esc(P.per)}</small><span class="sep"></span><em>${esc(T.cancelNote)}</em></div>
+    </div>
+    <div class="sp-sec"><h3>${esc(T.whyTitle)}</h3><div class="sp-why glass">${esc(P.why)}</div></div>
+    <div class="sp-sec"><h3>${esc(T.howTitle)}</h3><div class="sp-steps">${P.steps.map((s,i)=>`<div class="sp-step glass"><span class="n">${i+1}</span><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div>`).join("")}</div></div>
+    <div class="sp-sec"><h3>${esc(T.gainTitle)}</h3><ul class="sp-gains">${P.gains.map(g=>`<li class="glass">${esc(g)}</li>`).join("")}</ul></div>
+  </section>`;
+}
+/* phone menu */
+const hdr=document.getElementById("top");
+document.getElementById("burger").onclick=e=>{e.stopPropagation();hdr.classList.toggle("open")};
+document.getElementById("mnav").addEventListener("click",e=>{if(e.target.closest("a"))hdr.classList.remove("open")});
+document.addEventListener("click",e=>{if(!e.target.closest("header"))hdr.classList.remove("open")});
+
+let lastPage=currentPage();
+addEventListener("hashchange",()=>{
+  const key=currentPage();
+  renderPage();
+  if(key){scrollTo(0,0)}
+  else if(lastPage){const id=location.hash.slice(1);const el=id&&document.getElementById(id);setTimeout(()=>el?el.scrollIntoView():scrollTo(0,0),0)}
+  lastPage=key;
+  observe();
+  updateNav();
+});
 
 /* language */
 const langEl=document.getElementById("lang");
@@ -519,11 +1961,14 @@ function observe(){
 const header=document.getElementById("top");
 const navLinks=[...document.querySelectorAll("[data-nav]")];
 const sec=[["home",0],["pitch",0],["founder",0],["services",1],["faq",2]];
-addEventListener("scroll",()=>{
+function updateNav(){
   header.classList.toggle("scrolled",scrollY>30);
-  let cur=0;sec.forEach(([id,n])=>{const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=n});
+  let cur=0;
+  if(currentPage())cur=1;
+  else sec.forEach(([id,n])=>{const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=n});
   navLinks.forEach((a,i)=>a.classList.toggle("active",i===cur));
-},{passive:true});
+}
+addEventListener("scroll",updateNav,{passive:true});
 
 render();
 
